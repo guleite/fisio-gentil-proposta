@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisio Gentil · Quiropraxia, Liberação Miofascial e Fisioterapia em Brasília</title>
+<meta name="description" content="O toque que cura, a alma que acolhe. Método Gentil: quiropraxia, liberação miofascial e fisioterapia integradas. Asa Norte e Asa Sul, Brasília.">
+<meta name="theme-color" content="#1d2b22">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__leaf" viewBox="0 0 120 160" fill="none">
+    <path class="ld" d="M60 152 C 60 110, 58 70, 60 10"/>
+    <path class="ld" d="M60 10 C 20 30, 10 90, 58 140 C 106 90, 100 30, 60 10 Z"/>
+    <path class="ld" d="M60 40 L 36 58 M60 60 L 30 82 M60 82 L 34 104 M60 104 L 42 120 M60 40 L 84 58 M60 60 L 90 82 M60 82 L 86 104 M60 104 L 78 120"/>
+  </svg>
+  <p class="loader__txt"><em>o toque que cura,</em> a alma que acolhe</p>
+</div>
+
+<!-- cursor -->
+<div class="cursor" id="cursor"><span></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <a href="#topo" class="nav__brand" aria-label="Fisio Gentil">
+    <img src="assets/img/logo-white.png" alt="" width="44" height="44">
+    <span>Fisio<b>Gentil</b></span>
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#onde-doi">Onde dói?</a>
+    <a href="#metodo">Método Gentil</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#convenios">Convênios</a>
+    <a href="#unidades">Unidades</a>
+  </nav>
+  <button class="btn btn--gold nav__cta" data-open-form>Agendar avaliação</button>
+  <button class="nav__burger" id="burger" aria-label="Abrir menu"><span></span><span></span></button>
+</header>
+
+<main id="topo">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__veins" aria-hidden="true">
+    <svg viewBox="0 0 800 800" fill="none">
+      <path class="vein" d="M400 790 C 400 560, 390 330, 400 20"/>
+      <path class="vein" d="M400 650 C 300 600, 200 560, 90 470"/>
+      <path class="vein" d="M400 520 C 300 470, 220 400, 140 300"/>
+      <path class="vein" d="M400 390 C 330 340, 280 260, 240 160"/>
+      <path class="vein" d="M400 650 C 500 600, 600 560, 710 470"/>
+      <path class="vein" d="M400 520 C 500 470, 580 400, 660 300"/>
+      <path class="vein" d="M400 390 C 470 340, 520 260, 560 160"/>
+    </svg>
+  </div>
+
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow reveal-up"><span class="dot"></span> Quiropraxia · Liberação Miofascial · Fisioterapia</p>
+      <h1 class="hero__title">
+        <span class="line"><span>O toque</span></span>
+        <span class="line"><span><em>que cura,</em></span></span>
+        <span class="line"><span>a alma que</span></span>
+        <span class="line"><span><em>acolhe.</em></span></span>
+      </h1>
+      <p class="hero__lead reveal-up">Tratamos a <strong>causa</strong>, não apenas o sintoma. Avaliação 360°, plano individual e o exclusivo <strong>Método Gentil</strong> — na Asa Norte e na Asa Sul.</p>
+      <div class="hero__actions reveal-up">
+        <button class="btn btn--gold btn--lg" data-open-form>
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+          Agendar pelo WhatsApp
+        </button>
+        <a href="#onde-doi" class="btn btn--ghost btn--lg">Descobrir onde dói ↓</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__orb">
+        <img src="assets/img/bruno-borela-quiro-1.webp" alt="Ajuste de quiropraxia na Fisio Gentil" class="hero__img">
+        <svg class="hero__ring" viewBox="0 0 300 300" aria-hidden="true">
+          <defs><path id="circ" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
+          <text><textPath href="#circ" textLength="800" lengthAdjust="spacing">MÉTODO GENTIL · ALINHAR · LIBERAR · REABILITAR · MÉTODO GENTIL · ALINHAR · LIBERAR · REABILITAR ·</textPath></text>
+        </svg>
+      </div>
+      <!-- spine that aligns on scroll -->
+      <div class="spine" id="spine" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="hero__badge">
+        <strong>4,9</strong>
+        <span>★★★★★<br>no Google</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__stats">
+    <div><strong data-count="3000">0</strong><span>+ vidas cuidadas</span></div>
+    <div><strong data-count="32">0</strong><span>convênios aceitos</span></div>
+    <div><strong data-count="15">0</strong><span>especialidades</span></div>
+    <div><strong data-count="2">0</strong><span>unidades no Plano Piloto</span></div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Lombalgia</span><i>✦</i><span>Hérnia de disco</span><i>✦</i><span>Cervicalgia</span><i>✦</i><span>Bruxismo &amp; ATM</span><i>✦</i><span>Ciático</span><i>✦</i><span>Pós-operatório</span><i>✦</i><span>Fascite plantar</span><i>✦</i><span>Lesões esportivas</span><i>✦</i><span>Escoliose</span><i>✦</i><span>Incontinência</span><i>✦</i><span>Cefaleia tensional</span><i>✦</i>
+    <span>Lombalgia</span><i>✦</i><span>Hérnia de disco</span><i>✦</i><span>Cervicalgia</span><i>✦</i><span>Bruxismo &amp; ATM</span><i>✦</i><span>Ciático</span><i>✦</i><span>Pós-operatório</span><i>✦</i><span>Fascite plantar</span><i>✦</i><span>Lesões esportivas</span><i>✦</i><span>Escoliose</span><i>✦</i><span>Incontinência</span><i>✦</i><span>Cefaleia tensional</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto">
+  <p class="manifesto__text" id="manifesto">Sua dor tem uma história. Antes de qualquer ajuste, a gente escuta, avalia e entende de onde ela vem. Porque aliviar é bom — mas <em>tratar a causa</em> é o que devolve a sua vida sem limitações.</p>
+  <div class="manifesto__sign">
+    <img src="assets/img/logo-dark.png" alt="" width="64" height="64">
+    <span>Dr. Eduardo Gentil Jacobina<br><small>Responsável técnico e criador do Método Gentil</small></span>
+  </div>
+</section>
+
+<!-- ============ ONDE DÓI (BODY MAP) ============ -->
+<section class="bodymap" id="onde-doi">
+  <div class="section-head">
+    <p class="eyebrow eyebrow--light"><span class="dot"></span> Mapa interativo</p>
+    <h2 class="h2">Onde <em>dói</em>?</h2>
+    <p class="section-lead">Toque na região do corpo e veja o que costuma causar a dor e como a Fisio Gentil trata.</p>
+  </div>
+
+  <div class="bodymap__wrap">
+    <div class="bodymap__figure">
+      <svg viewBox="0 0 300 620" class="body" id="bodySvg">
+        <g class="body__shape">
+          <circle cx="150" cy="62" r="40"/>
+          <path d="M150 104 L150 128"/>
+          <path d="M150 132 C 112 132, 92 142, 88 170 L 82 280"/>
+          <path d="M150 132 C 188 132, 208 142, 212 170 L 218 280"/>
+          <path d="M88 168 L 60 250 L 46 330"/>
+          <path d="M212 168 L 240 250 L 254 330"/>
+          <path d="M104 160 C 100 230, 104 290, 112 320 C 120 340, 180 340, 188 320 C 196 290, 200 230, 196 160"/>
+          <path d="M124 330 L 118 450 L 116 580"/>
+          <path d="M176 330 L 182 450 L 184 580"/>
+        </g>
+        <g class="body__spine">
+          <circle cx="150" cy="140" r="4"/><circle cx="150" cy="156" r="4"/><circle cx="150" cy="172" r="4"/><circle cx="150" cy="188" r="4"/><circle cx="150" cy="204" r="4"/><circle cx="150" cy="220" r="4"/><circle cx="150" cy="236" r="4"/><circle cx="150" cy="252" r="4"/><circle cx="150" cy="268" r="4"/><circle cx="150" cy="284" r="4"/><circle cx="150" cy="300" r="4"/>
+        </g>
+        <g class="hotspots">
+          <g class="hs" data-zone="atm" transform="translate(150 78)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="cervical" transform="translate(150 118)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="ombro" transform="translate(208 160)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="respira" transform="translate(122 190)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="toracica" transform="translate(172 214)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="lombar" transform="translate(150 270)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="pelve" transform="translate(150 318)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="mao" transform="translate(48 318)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="joelho" transform="translate(182 450)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+          <g class="hs" data-zone="pe" transform="translate(116 572)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
+        </g>
+      </svg>
+      <div class="bodymap__chips" id="zoneChips"></div>
+    </div>
+
+    <article class="bodymap__panel" id="zonePanel" aria-live="polite">
+      <span class="bodymap__num" id="zNum">01</span>
+      <p class="eyebrow eyebrow--light" id="zTag">Região</p>
+      <h3 id="zTitle">Selecione uma região</h3>
+      <p class="bodymap__desc" id="zDesc"></p>
+      <div class="bodymap__cols">
+        <div>
+          <h4>O que costumamos tratar</h4>
+          <ul id="zConds"></ul>
+        </div>
+        <div>
+          <h4>Como tratamos</h4>
+          <ul id="zTreat" class="treat"></ul>
+        </div>
+      </div>
+      <button class="btn btn--gold" id="zCta" data-open-form>Quero tratar esta dor</button>
+    </article>
+  </div>
+</section>
+
+<!-- ============ MÉTODO GENTIL (horizontal) ============ -->
+<section class="method" id="metodo">
+  <div class="method__pin">
+    <div class="method__intro">
+      <p class="eyebrow"><span class="dot"></span> Exclusivo</p>
+      <h2 class="h2">O Método <em>Gentil</em></h2>
+      <p>Quiropraxia, liberação miofascial e fisioterapia integradas em um único plano. Quatro etapas, um objetivo: você sem limitações.</p>
+      <div class="method__progress"><span id="methodBar"></span></div>
+    </div>
+    <div class="method__track" id="methodTrack">
+      <article class="mstep">
+        <span class="mstep__roman">I</span>
+        <div class="mstep__img"><img src="assets/img/recepcao-norte-1.webp" alt="Recepção da Fisio Gentil" loading="lazy"></div>
+        <h3>Anamnese 360°</h3>
+        <p>Primeira consulta dedicada a ouvir sua história, avaliar postura, mobilidade e encontrar a origem da dor — antes de qualquer ajuste.</p>
+      </article>
+      <article class="mstep">
+        <span class="mstep__roman">II</span>
+        <div class="mstep__img"><img src="assets/img/atendimento-fisio-norte-1.webp" alt="Avaliação fisioterapêutica" loading="lazy"></div>
+        <h3>Plano integrado</h3>
+        <p>Nada de protocolo genérico. Combinamos as técnicas certas para a sua queixa: quiropraxia, liberação, agulhamento, exercícios.</p>
+      </article>
+      <article class="mstep">
+        <span class="mstep__roman">III</span>
+        <div class="mstep__img"><img src="assets/img/vitor-quiro-1.webp" alt="Sessão de quiropraxia" loading="lazy"></div>
+        <h3>Alívio progressivo</h3>
+        <p>Sessões que aliviam a dor enquanto corrigem o que a provoca. Você acompanha a evolução a cada encontro.</p>
+      </article>
+      <article class="mstep">
+        <span class="mstep__roman">IV</span>
+        <div class="mstep__img"><img src="assets/img/vitor-fisio-1.webp" alt="Paciente em reabilitação ativa" loading="lazy"></div>
+        <h3>Vida sem limitações</h3>
+        <p>Fortalecimento e prevenção para a dor não voltar. Você retoma treino, trabalho e rotina com autonomia.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESPECIALIDADES (index list) ============ -->
+<section class="specs" id="especialidades">
+  <div class="section-head section-head--row">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> Especialidades</p>
+      <h2 class="h2">Um cuidado para <em>cada</em> corpo.</h2>
+    </div>
+    <div class="filters" id="specFilters">
+      <button class="chip is-on" data-f="all">Todas</button>
+      <button class="chip" data-f="dor">Dor &amp; coluna</button>
+      <button class="chip" data-f="reab">Reabilitação</button>
+      <button class="chip" data-f="integ">Integrativas</button>
+      <button class="chip" data-f="especial">Cuidados especiais</button>
+    </div>
+  </div>
+  <ol class="specs__list" id="specList"></ol>
+  <div class="specs__float" id="specFloat" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- ============ GALERIA / NOSSA CASA ============ -->
+<section class="casa">
+  <div class="casa__text">
+    <p class="eyebrow eyebrow--light"><span class="dot"></span> Nossa casa</p>
+    <h2 class="h2">Um espaço pensado para <em>desacelerar</em>.</h2>
+    <p>Verde, luz natural e salas reservadas. Aqui, o tratamento começa no momento em que você entra.</p>
+  </div>
+  <div class="casa__strip" id="casaStrip">
+    <figure class="c1"><img src="assets/img/fachada-asa-sul.webp" alt="Recepção Asa Sul com logo dourado" loading="lazy"></figure>
+    <figure class="c2"><img src="assets/img/espaco-fisio-norte-1.webp" alt="Sala de reabilitação Asa Norte" loading="lazy"></figure>
+    <figure class="c3"><img src="assets/img/liberacao-novo-3.webp" alt="Ventosaterapia" loading="lazy"></figure>
+    <figure class="c4"><img src="assets/img/acupuntura-pro-1.webp" alt="Agulhamento" loading="lazy"></figure>
+    <figure class="c5"><img src="assets/img/equipe-3.webp" alt="Equipe Fisio Gentil" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section class="team" id="equipe">
+  <div class="section-head section-head--row">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> Quem cuida de você</p>
+      <h2 class="h2">Mãos <em>especialistas</em>.</h2>
+    </div>
+    <p class="section-lead">Fisioterapeutas e quiropraxistas com registro no CREFITO-11 — a mesma equipe técnica nas duas unidades. Arraste para conhecer →</p>
+  </div>
+  <div class="team__rail" id="teamRail">
+    <div class="team__track" id="teamTrack"></div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS (deck) ============ -->
+<section class="voices">
+  <div class="voices__left">
+    <p class="eyebrow eyebrow--light"><span class="dot"></span> Quem já passou por aqui</p>
+    <h2 class="h2">4,9 <em>estrelas</em><br>no Google.</h2>
+    <p>Avaliações reais de pacientes das unidades Asa Norte e Asa Sul.</p>
+    <div class="voices__ctrl">
+      <button class="round" id="vPrev" aria-label="Anterior">←</button>
+      <span id="vCount">01 / 05</span>
+      <button class="round" id="vNext" aria-label="Próximo">→</button>
+    </div>
+  </div>
+  <div class="deck" id="deck">
+    <blockquote class="card"><p>“Equipe fantástica e o resultado foi excelente!”</p><footer><b>Rosselito B.</b><span>Asa Sul · ★★★★★</span></footer></blockquote>
+    <blockquote class="card"><p>“O Dr. Bruno Borela é um profissional que merece reconhecimento pela competência, dedicação e cuidado com seus pacientes. Faz a diferença não apenas pelo conhecimento técnico, mas também pela atenção e humanidade no atendimento.”</p><footer><b>Simone A.</b><span>Asa Sul · ★★★★★</span></footer></blockquote>
+    <blockquote class="card"><p>“Eu amei fechar o pacote pós-cirurgia com a profissional Suely. Ela é um amor de pessoa. Calma e compassiva.”</p><footer><b>Lorhanne V.</b><span>Asa Norte · ★★★★★</span></footer></blockquote>
+    <blockquote class="card"><p>“Excelente atendimento, voltarei mais vezes.”</p><footer><b>Yasmim F.</b><span>Asa Sul · ★★★★★</span></footer></blockquote>
+    <blockquote class="card"><p>“Há alguns meses faço acompanhamento com o fisioterapeuta Vitor. O trabalho dele foi essencial para aliviar minhas dores e tensões na cervical, dorsal e lombar. Passa total segurança em todas as sessões.”</p><footer><b>Leticia F.</b><span>Asa Norte · ★★★★★</span></footer></blockquote>
+  </div>
+</section>
+
+<!-- ============ CONVÊNIOS ============ -->
+<section class="conv" id="convenios">
+  <div class="conv__grid">
+    <div class="conv__left">
+      <p class="eyebrow"><span class="dot"></span> Convênios</p>
+      <h2 class="h2">Seu plano <em>atende</em> aqui?</h2>
+      <p class="section-lead">Aceitamos 32 convênios em Brasília para fisioterapia ortopédica, neurológica e oncológica (com pedido médico). Digite o nome do seu:</p>
+      <label class="conv__search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="text" id="convInput" placeholder="Ex.: Saúde Caixa, Omint, SIS Senado…" autocomplete="off">
+      </label>
+      <p class="conv__result" id="convResult">32 convênios disponíveis</p>
+      <div class="conv__split">
+        <div><h4>Pelo convênio</h4><p>Fisioterapia ortopédica, neurológica e oncológica · Pilates (Asa Norte, 14h–18h)</p></div>
+        <div><h4>Particular</h4><p>Quiropraxia · Método Gentil · Liberação miofascial · Pélvica · Pix, cartão e parcelamento</p></div>
+      </div>
+    </div>
+    <div class="conv__cloud" id="convCloud"></div>
+  </div>
+</section>
+
+<!-- ============ UNIDADES ============ -->
+<section class="units" id="unidades">
+  <div class="section-head">
+    <p class="eyebrow eyebrow--light"><span class="dot"></span> Duas casas no Plano Piloto</p>
+    <h2 class="h2">Escolha a sua <em>unidade</em>.</h2>
+  </div>
+  <div class="units__tabs" role="tablist">
+    <button class="utab is-on" data-unit="0" role="tab">116 Norte</button>
+    <button class="utab" data-unit="1" role="tab">707 Sul</button>
+    <span class="utab__ink" id="utabInk"></span>
+  </div>
+  <div class="units__body">
+    <div class="units__photo"><img id="uImg" src="assets/img/fachada-asa-norte.webp" alt="Fachada da unidade"></div>
+    <div class="units__info">
+      <p class="status" id="uStatus"><i></i><span>Verificando horário…</span></p>
+      <h3 id="uName">Asa Norte</h3>
+      <p class="units__addr" id="uAddr"></p>
+      <ul class="units__meta">
+        <li><b>Seg–Sex</b> 08h às 20h</li>
+        <li><b>Sábado</b> 08h às 12h</li>
+        <li><b>Estacionamento</b> próximo</li>
+      </ul>
+      <p class="units__note" id="uNote"></p>
+      <div class="units__btns">
+        <a class="btn btn--gold" id="uMap" target="_blank" rel="noopener">Como chegar</a>
+        <button class="btn btn--ghost-light" data-open-form>Agendar nesta unidade</button>
+      </div>
+    </div>
+    <div class="units__map"><iframe id="uFrame" title="Mapa da unidade" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq">
+  <div class="section-head">
+    <p class="eyebrow"><span class="dot"></span> Dúvidas frequentes</p>
+    <h2 class="h2">Antes de <em>agendar</em>.</h2>
+  </div>
+  <div class="faq__list">
+    <details><summary>Quiropraxia dói ou é perigosa?<span></span></summary><p>É feita por fisioterapeuta quiropraxista com registro no CREFITO, sempre após avaliação. Os ajustes são precisos e respeitam o seu limite — muitas vezes o alívio é sentido já na primeira sessão.</p></details>
+    <details><summary>Preciso de pedido médico?<span></span></summary><p>Para atendimento particular, não. Para fisioterapia pelo convênio (ortopédica, neurológica ou oncológica), sim — traga o pedido na primeira consulta.</p></details>
+    <details><summary>O que é o Método Gentil?<span></span></summary><p>É o protocolo exclusivo da clínica que integra avaliação 360°, quiropraxia, liberação miofascial e reabilitação em uma mesma consulta, de acordo com a sua queixa.</p></details>
+    <details><summary>Consigo atendimento no mesmo dia?<span></span></summary><p>Na maioria dos casos, sim. Fale com a recepção pelo WhatsApp e veja o primeiro horário disponível na unidade mais próxima.</p></details>
+    <details><summary>Atendem gestantes e idosos?<span></span></summary><p>Sim, com protocolos específicos e cuidado redobrado. A fisioterapia pélvica também acompanha o pré e o pós-parto.</p></details>
+    <details><summary>Quais as formas de pagamento?<span></span></summary><p>Pix, cartão e parcelamento. Temos pacotes e planos mensais com valor reduzido por sessão.</p></details>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final">
+  <img src="assets/img/vitor-liberacao-2.webp" alt="" class="final__bg" loading="lazy">
+  <div class="final__inner">
+    <img src="assets/img/logo-white.png" alt="" width="90" height="90" class="final__logo">
+    <h2>Sua vida <em>sem limitações</em><br>começa com uma conversa.</h2>
+    <button class="btn btn--gold btn--lg" data-open-form>Quero agendar minha avaliação</button>
+    <p class="final__small">Resposta rápida pelo WhatsApp · (61) 98115-1834</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__brand">
+      <img src="assets/img/logo-white.png" alt="" width="56" height="56">
+      <p><b>Fisio Gentil</b><br>O toque que cura, a alma que acolhe.</p>
+    </div>
+    <div><h5>Asa Norte</h5><p>CLN 116 Bloco I, Loja 09<br>Brasília · DF</p></div>
+    <div><h5>Asa Sul</h5><p>SEPS 707/907, Conj. F, Ed. Ether Nexus<br>Salas 309 e 310 · Brasília · DF</p></div>
+    <div><h5>Contato</h5><p><a href="https://instagram.com/fisiogentil" target="_blank" rel="noopener">@fisiogentil</a><br>(61) 98115-1834</p></div>
+  </div>
+  <p class="foot__legal">© 2026 Fisio Gentil LTDA · Os resultados variam de pessoa para pessoa. Em emergências, ligue SAMU 192. · Proposta de site por Concept Agência.</p>
+</footer>
+
+<!-- floating whatsapp -->
+<button class="wfab" data-open-form aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+  <span class="wfab__label">Fale com a gente</span>
+</button>
+
+<!-- ============ MODAL FORM ============ -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box">
+    <button class="modal__x" data-close aria-label="Fechar">×</button>
+    <div class="modal__head">
+      <img src="assets/img/logo-dark.png" alt="" width="40" height="40">
+      <div>
+        <p class="modal__kicker">Pré-atendimento · <span id="stepLabel">1 de 5</span></p>
+        <div class="modal__bar"><span id="modalBar"></span></div>
+      </div>
+    </div>
+
+    <form id="leadForm" novalidate>
+      <!-- 1 -->
+      <fieldset class="step is-active" data-step="1">
+        <legend id="mTitle">O que te traz até a <em>Fisio Gentil</em>?</legend>
+        <div class="opts" data-name="motivo">
+          <button type="button" class="opt">Dor na coluna / costas</button>
+          <button type="button" class="opt">Pescoço e ombros</button>
+          <button type="button" class="opt">ATM / bruxismo</button>
+          <button type="button" class="opt">Pós-cirúrgico</button>
+          <button type="button" class="opt">Lesão esportiva</button>
+          <button type="button" class="opt">Saúde pélvica</button>
+          <button type="button" class="opt">Respiratória</button>
+          <button type="button" class="opt">Prevenção / Pilates</button>
+          <button type="button" class="opt">Outro motivo</button>
+        </div>
+      </fieldset>
+      <!-- 2 -->
+      <fieldset class="step" data-step="2">
+        <legend>Há quanto tempo você sente isso?</legend>
+        <div class="opts opts--list" data-name="tempo">
+          <button type="button" class="opt">Menos de 1 semana</button>
+          <button type="button" class="opt">De 1 a 4 semanas</button>
+          <button type="button" class="opt">De 1 a 6 meses</button>
+          <button type="button" class="opt">Mais de 6 meses</button>
+          <button type="button" class="opt">Não sinto dor — é prevenção</button>
+        </div>
+      </fieldset>
+      <!-- 3 -->
+      <fieldset class="step" data-step="3">
+        <legend>Qual unidade fica melhor para você?</legend>
+        <div class="opts opts--list" data-name="unidade">
+          <button type="button" class="opt">Asa Norte — CLN 116</button>
+          <button type="button" class="opt">Asa Sul — 707/907 Sul</button>
+          <button type="button" class="opt">Qualquer uma</button>
+        </div>
+      </fieldset>
+      <!-- 4 -->
+      <fieldset class="step" data-step="4">
+        <legend>Como prefere ser atendido(a)?</legend>
+        <div class="opts opts--list" data-name="pagamento">
+          <button type="button" class="opt">Particular</button>
+          <button type="button" class="opt" data-conv>Pelo convênio</button>
+          <button type="button" class="opt">Ainda não sei</button>
+        </div>
+        <label class="field field--conv" id="convField">
+          <span>Qual convênio?</span>
+          <input type="text" id="fConv" placeholder="Nome do seu plano">
+        </label>
+        <button type="button" class="btn btn--dark step__next" id="convNext">Continuar</button>
+      </fieldset>
+      <!-- 5 -->
+      <fieldset class="step" data-step="5">
+        <legend>Para quem enviamos os horários?</legend>
+        <label class="field"><span>Seu nome</span><input type="text" id="fName" placeholder="Nome e sobrenome" autocomplete="name" required></label>
+        <label class="field"><span>WhatsApp</span><input type="tel" id="fPhone" placeholder="(61) 90000-0000" autocomplete="tel" required inputmode="numeric"></label>
+        <p class="field__label">Melhor período</p>
+        <div class="opts opts--inline" data-name="periodo">
+          <button type="button" class="opt">Manhã</button>
+          <button type="button" class="opt">Tarde</button>
+          <button type="button" class="opt">Noite</button>
+          <button type="button" class="opt">Sábado</button>
+        </div>
+        <p class="form__err" id="formErr"></p>
+        <button type="submit" class="btn btn--gold btn--block">Enviar e abrir WhatsApp</button>
+      </fieldset>
+
+      <!-- success -->
+      <div class="step step--done" data-step="6">
+        <svg class="check" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><path d="M36 62 L53 78 L86 44"/></svg>
+        <h3>Tudo certo, <span id="doneName">tudo pronto</span>!</h3>
+        <p>Suas respostas foram enviadas para a recepção da Fisio Gentil pelo WhatsApp. Em instantes você recebe os horários disponíveis.</p>
+        <div class="done__btns">
+          <a class="btn btn--gold btn--block" id="waAgain" target="_blank" rel="noopener">Ir para o WhatsApp novamente</a>
+          <button type="button" class="btn btn--outline btn--block" id="redo">Refazer formulário</button>
+        </div>
+      </div>
+    </form>
+    <div class="modal__foot">
+      <button type="button" class="link-back" id="backBtn">← Voltar</button>
+      <span>Seus dados ficam apenas entre você e a clínica.</span>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
