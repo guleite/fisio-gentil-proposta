@@ -22,7 +22,8 @@
   --fs-sm:.9rem;
   --fs-base:1.05rem;
   --fs-lead:1.18rem;
-  --pad:clamp(1.25rem,5vw,5.5rem);
+  --box:1280px;
+  --pad:max(clamp(1.25rem,5vw,4rem),calc((100vw - var(--box)) / 2));
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -42,7 +43,7 @@ body.lock{overflow:hidden}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(195,156,74,.18)}
 .h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,5.4vw,4.8rem);line-height:1.02;letter-spacing:-.02em;margin-top:.8rem}
 .h2 em{color:var(--gold)}
-.section-head{padding:0 var(--pad);margin-bottom:clamp(2.5rem,5vw,4.5rem);max-width:1500px;margin-inline:auto}
+.section-head{padding:0 var(--pad);margin-bottom:clamp(2.5rem,5vw,4.5rem)}
 .section-head--row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
 .section-lead{font-size:var(--fs-lead);max-width:34rem;opacity:.8;margin-top:1rem}
 section{position:relative}
@@ -157,7 +158,7 @@ section{position:relative}
 }
 
 /* ---------- marquee ---------- */
-.marquee{background:var(--gold);color:var(--forest);overflow:hidden;padding:1.1rem 0;transform:rotate(-1.2deg) scale(1.03);margin-top:-1.4rem;position:relative;z-index:3}
+.marquee{background:var(--gold);color:var(--forest);overflow:hidden;padding:1.1rem 0;position:relative;z-index:3}
 .marquee__track{display:flex;gap:2rem;width:max-content;animation:mq 40s linear infinite;align-items:center}
 .marquee span{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.9rem);font-style:italic;font-weight:300;white-space:nowrap}
 .marquee i{font-style:normal;font-size:1rem}
@@ -169,8 +170,8 @@ section{position:relative}
 
 /* ---------- method ---------- */
 .method{background:var(--cream);overflow:hidden}
-.method__pin{height:100vh;display:flex;align-items:center;gap:3vw;padding-left:var(--pad);overflow:hidden}
-.method__viewport{flex:1;min-width:0;overflow:hidden;padding:3.5rem 0 2rem;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%);mask-image:linear-gradient(90deg,transparent 0,#000 5%)}
+.method__pin{height:100vh;display:flex;align-items:center;gap:3vw;padding:0 var(--pad);overflow:hidden}
+.method__viewport{flex:1;min-width:0;overflow:hidden;padding:3.5rem 0 2rem;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent)}
 .method__intro{flex:0 0 min(380px,30vw);position:relative;z-index:2}
 .method__intro p{margin-top:1.2rem;opacity:.8}
 .method__progress{height:2px;background:var(--line-l);margin-top:2.5rem;width:100%;overflow:hidden}
@@ -257,11 +258,11 @@ section{position:relative}
 /* ---------- units ---------- */
 .units{background:var(--forest);color:var(--cream);padding:clamp(6rem,10vw,9rem) 0}
 .units .h2 em{color:var(--gold-2)}
-.units__tabs{position:relative;display:flex;gap:0;margin:0 var(--pad) 2.5rem;border-bottom:1px solid var(--line-d);max-width:1450px}
+.units__tabs{position:relative;display:flex;gap:0;margin:0 var(--pad) 2.5rem;border-bottom:1px solid var(--line-d)}
 .utab{padding:1rem 2rem;font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,2rem);font-weight:300;opacity:.5;transition:opacity .3s}
 .utab.is-on{opacity:1}
 .utab__ink{position:absolute;bottom:-1px;height:2px;background:var(--gold);transition:left .6s var(--ease),width .6s var(--ease)}
-.units__body{display:grid;grid-template-columns:.8fr 1fr 1.1fr;gap:2rem;padding:0 var(--pad);max-width:1550px;margin:0 auto;align-items:stretch}
+.units__body{display:grid;grid-template-columns:.8fr 1fr 1.1fr;gap:2rem;padding:0 var(--pad);align-items:stretch}
 .units__photo{border-radius:26px;overflow:hidden;min-height:440px}
 .units__photo img{width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1s var(--ease)}
 .units__photo img.swap{opacity:0;transform:scale(1.06)}
@@ -283,7 +284,7 @@ section{position:relative}
 /* ---------- faq ---------- */
 .faq{padding:clamp(6rem,10vw,9rem) 0;background:var(--cream)}
 .faq .section-head{text-align:center}
-.faq__list{max-width:900px;margin:0 auto;padding:0 var(--pad)}
+.faq__list{max-width:calc(900px + 2 * var(--pad));margin:0 auto;padding:0 var(--pad)}
 .faq details{border-bottom:1px solid var(--line-l)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem 0;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.7rem);font-weight:400}
 .faq summary::-webkit-details-marker{display:none}
@@ -391,7 +392,7 @@ section{position:relative}
 .pain{background:var(--moss);color:var(--cream);padding:clamp(5rem,9vw,8rem) 0;overflow:hidden}
 .pain::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 55% at 25% 60%,rgba(195,156,74,.13),transparent 70%);pointer-events:none}
 .pain .h2 em{color:var(--gold-2)}
-.pain__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,4vw,4rem);padding:0 var(--pad);max-width:1500px;margin:0 auto;align-items:start}
+.pain__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,4vw,4rem);padding:0 var(--pad);align-items:start}
 .pain__ctrl{display:grid;gap:1.1rem}
 .pain__step{border:1px solid var(--line-d);border-radius:24px;padding:1.6rem 1.8rem;background:rgba(244,239,227,.035)}
 .pain__step header{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
@@ -440,7 +441,7 @@ section{position:relative}
 
 /* ---------- orbit (especialidades) ---------- */
 .orbit-sec{padding:clamp(6rem,10vw,8rem) 0 4rem;background:var(--paper);overflow:hidden}
-.orbit{position:relative;height:min(880px,96vh);min-height:760px;max-width:1440px;margin:0 auto;--core:420px}
+.orbit{position:relative;height:min(880px,96vh);min-height:760px;max-width:calc(100% - 2 * var(--pad));margin:0 auto;--core:420px}
 .orbit__lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .orbit__lines .ring{fill:none;stroke:rgba(29,43,34,.18);stroke-dasharray:2 8;stroke-width:1.2}
 .orbit__lines .link{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 5;animation:dashMove 1s linear infinite}
