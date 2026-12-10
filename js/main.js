@@ -473,45 +473,237 @@
   setTimeout(() => { fab.classList.add('is-peek'); setTimeout(() => fab.classList.remove('is-peek'), 4000); }, 5000);
 
   /* =====================================================
-     FORMULÁRIO DE QUALIFICAÇÃO → WHATSAPP
+     FICHA DE ACOLHIMENTO → WHATSAPP
      ===================================================== */
-  const modal = $('#modal'), form = $('#leadForm');
+  const modal = $('#modal'), form = $('#leadForm'), fx = $('.fx');
   const steps = $$('.step', form);
-  const TOTAL = 5;
+  const stepEl = n => steps.find(s => +s.dataset.step === n);
+  const TOTAL = 6;
   const data = {};
   let step = 1;
+  const rows = $$('#fxRows li');
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ficha: número e data
+  $('#fxNum').textContent = String(Math.floor(1000 + Math.random() * 9000));
+  $('#fxDate').textContent = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  // vértebras começam desalinhadas e se alinham a cada resposta
+  const misalign = () => rows.forEach((li, i) => {
+    const v = $('.vb', li);
+    v.style.setProperty('--x', ((i % 2 ? 1 : -1) * (4 + Math.random() * 8)).toFixed(1) + 'px');
+    v.style.setProperty('--r', ((Math.random() - .5) * 28).toFixed(1) + 'deg');
+    v.style.setProperty('--n', i);
+  });
+  misalign();
+
+  // títulos palavra por palavra + ordem de entrada dos elementos
+  $$('.step legend', form).forEach(lg => {
+    let d = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement('span'), inner = document.createElement('span');
+          w.className = 'w'; inner.textContent = part; inner.style.setProperty('--d', d++);
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(lg);
+  });
+  steps.forEach(s => $$('.opt, .tline, .pmap__svg, .dial, .ink, .fx__next', s).forEach((el, i) => { el.classList.add('anim'); el.style.setProperty('--i', i); }));
+
+  // ficha viva
+  const SHORT = {
+    'Não sinto dor — é prevenção': 'Sem dor · prevenção', 'Menos de 1 semana': 'Há poucos dias', 'De 1 a 4 semanas': 'Há algumas semanas',
+    'De 1 a 6 meses': 'Há alguns meses', 'Mais de 6 meses': 'Há mais de 6 meses', 'Asa Norte — CLN 116': 'Asa Norte · CLN 116',
+    'Asa Sul — 707/907 Sul': 'Asa Sul · 707/907', 'Qualquer uma': 'Qualquer unidade', 'Pelo convênio': 'Convênio', 'Ainda não sei': 'A definir'
+  };
+  const write = (k, v) => {
+    const b = $(`#fxRows b[data-k="${k}"]`);
+    const txt = v || '—';
+    b.classList.toggle('is-empty', !v);
+    if (b.textContent === txt) return;
+    b.textContent = txt;
+    b.classList.remove('ink'); void b.offsetWidth;
+    if (v) b.classList.add('ink');
+  };
+  const answered = r => [data.motivo, data.tempo, data.unidade, data.pagamento, data.nome, data.periodo][r - 1];
+  const updateRows = () => rows.forEach((li, i) => {
+    li.classList.toggle('is-now', i + 1 === step);
+    li.classList.toggle('is-done', step > TOTAL || !!answered(i + 1));
+  });
+  const refreshFicha = () => {
+    write('motivo', data.motivo ? data.motivo + (data.regiao ? ` · ${data.eva}/10` : '') : '');
+    write('tempo', SHORT[data.tempo] || data.tempo);
+    write('unidade', SHORT[data.unidade] || data.unidade);
+    const conv = $('#fConv').value.trim();
+    write('pagamento', data.pagamento ? (SHORT[data.pagamento] || data.pagamento) + (data.pagamento === 'Pelo convênio' && conv ? ' · ' + conv : '') : '');
+    write('nome', data.nome);
+    write('periodo', data.periodo);
+    updateRows();
+  };
+
   const show = n => {
     step = n;
     steps.forEach(s => s.classList.toggle('is-active', +s.dataset.step === n));
-    $('#modalBar').style.width = Math.min(n, TOTAL) / TOTAL * 100 + '%';
-    $('#stepLabel').textContent = n > TOTAL ? 'concluído' : `${n} de ${TOTAL}`;
+    fx.classList.toggle('is-done', n > TOTAL);
+    $('#stepNow').textContent = n > TOTAL ? '✓' : String(n).padStart(2, '0');
     $('#backBtn').classList.toggle('show', n > 1 && n <= TOTAL);
-    $('.modal__box').scrollTop = 0;
+    form.scrollTop = 0;
+    updateRows();
+    if (n === 5 && !isMobile()) setTimeout(() => $('#fName').focus({ preventScroll: true }), 650);
   };
-  const selectOpt = (name, text) => {
+  rows.forEach((li, i) => li.addEventListener('click', () => { if (step <= TOTAL && li.classList.contains('is-done')) show(i + 1); }));
+
+  const selectOpt = (name, v) => {
     const group = $(`.opts[data-name="${name}"]`);
-    $$('.opt', group).forEach(o => o.classList.toggle('is-on', o.textContent.trim() === text));
-    data[name] = text;
+    $$('.opt', group).forEach(o => o.classList.toggle('is-on', o.dataset.v === v));
+    data[name] = v;
+    refreshFicha();
   };
+
+  $$('.opts', form).forEach(group => group.addEventListener('click', e => {
+    const o = e.target.closest('.opt'); if (!o) return;
+    const name = group.dataset.name;
+    selectOpt(name, o.dataset.v);
+    if (name === 'pagamento') {
+      const conv = o.hasAttribute('data-conv');
+      $('#convField').classList.toggle('show', conv);
+      if (conv) { renderConv(); if (!isMobile()) setTimeout(() => $('#fConv').focus({ preventScroll: true }), 250); return; }
+      $('#fConv').value = ''; refreshFicha();
+    }
+    if (name === 'unidade') hotWing(o.dataset.w);
+    if (name === 'periodo') { setDial(o.dataset.v); return; }
+    const from = step;
+    setTimeout(() => { if (step === from) show(from + 1); }, name === 'unidade' ? 700 : 450);
+  }));
+  $('#backBtn').addEventListener('click', () => show(Math.max(1, step - 1)));
+
+  /* II · linha do tempo */
+  const TL = $$('.tline__stop');
+  TL.forEach((s, i) => s.style.setProperty('--i', i));
+  const TL_TITLE = ['Não sinto dor', 'Há poucos dias', 'Há algumas semanas', 'Há alguns meses', 'Há mais de 6 meses'];
+  const TL_MSG = [
+    'Prevenir é o melhor tratamento — o Pilates clínico é perfeito para isso.',
+    'Dor recente responde rápido quando tratada cedo.',
+    'Ainda dá tempo de evitar que ela se torne crônica.',
+    'Dor que insiste pede investigação da causa.',
+    'Dor crônica tem tratamento — o Método Gentil nasceu para isso.'
+  ];
+  const tline = $('#tline'), track = $('#tlTrack'), knob = $('#tlKnob'), tlNext = $('.fx__next', stepEl(2));
+  const setTime = (i, pct) => {
+    i = Math.max(0, Math.min(4, i));
+    tline.classList.add('has');
+    tline.style.setProperty('--p', (pct == null ? i * 25 : pct) + '%');
+    TL.forEach((s, j) => { s.classList.toggle('is-on', j === i); s.classList.toggle('is-past', j <= i); });
+    knob.setAttribute('aria-valuenow', i); knob.setAttribute('aria-valuetext', TL_TITLE[i]);
+    $('#tlVal').textContent = TL_TITLE[i]; $('#tlMsg').textContent = TL_MSG[i];
+    if (data.tempo !== TL[i].dataset.v) { data.tempo = TL[i].dataset.v; refreshFicha(); }
+    tlNext.disabled = false;
+  };
+  const pctAt = x => { const r = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / r.width)); };
+  let tDrag = false;
+  track.addEventListener('pointerdown', e => {
+    e.preventDefault(); tDrag = true; tline.classList.add('is-drag');
+    track.setPointerCapture(e.pointerId);
+    const p = pctAt(e.clientX); setTime(Math.round(p * 4), p * 100);
+  });
+  track.addEventListener('pointermove', e => { if (tDrag) { const p = pctAt(e.clientX); setTime(Math.round(p * 4), p * 100); } });
+  const endDrag = () => { if (!tDrag) return; tDrag = false; tline.classList.remove('is-drag'); setTime(TL.findIndex(s => s.classList.contains('is-on'))); };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  tlNext.addEventListener('click', () => show(3));
+
+  /* III · mapa do Plano Piloto */
+  const curWing = () => { const on = $('.opts--units .opt.is-on'); return on ? on.dataset.w : ''; };
+  const hotWing = w => $$('.pmap__wing, .pmap__pin').forEach(el => el.classList.toggle('is-hot', !!w && w.includes(el.dataset.w)));
+  $$('.pmap__wing, .pmap__pin').forEach(el => {
+    const w = el.dataset.w, opt = $(`.opts--units .opt[data-w="${w}"]`);
+    el.addEventListener('mouseenter', () => { hotWing(w); opt.classList.add('is-hot'); });
+    el.addEventListener('mouseleave', () => { hotWing(curWing()); opt.classList.remove('is-hot'); });
+    el.addEventListener('click', () => opt.click());
+  });
+  $$('.opts--units .opt').forEach(o => {
+    o.addEventListener('mouseenter', () => hotWing(o.dataset.w));
+    o.addEventListener('mouseleave', () => hotWing(curWing()));
+  });
+
+  /* IV · convênio */
+  const convIn = $('#fConv'), convList = $('#convList');
+  const renderConv = () => {
+    const q = norm(convIn.value);
+    const list = CONV.filter(c => !q || norm(c).includes(q));
+    convList.innerHTML = list.length
+      ? list.map(c => `<button type="button"${c === convIn.value.trim() ? ' class="is-on"' : ''}>${c}</button>`).join('')
+      : '<p>Não encontrou? Sem problema — deixe o nome escrito e a recepção confere para você.</p>';
+  };
+  convIn.addEventListener('input', () => { renderConv(); refreshFicha(); });
+  convList.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; convIn.value = b.textContent; renderConv(); refreshFicha(); });
+  $('#convNext').addEventListener('click', () => show(5));
+
+  /* V · contato */
+  const nameIn = $('#fName'), phone = $('#fPhone'), greet = $('#greet');
+  nameIn.addEventListener('input', () => {
+    const f = nameIn.value.trim().split(/\s+/)[0] || '';
+    if (f.length < 2) { greet.innerHTML = ''; return; }
+    if (!$('em', greet)) greet.innerHTML = '<span>Prazer, <em></em>. Agora, seu WhatsApp:</span>';
+    $('em', greet).textContent = f;
+  });
+  phone.addEventListener('input', () => {
+    const d = phone.value.replace(/\D/g, '').slice(0, 11);
+    let out = d;
+    if (d.length > 2) out = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length > 7) out = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    phone.value = out;
+  });
+  const validContact = () => {
+    const name = nameIn.value.trim(), tel = phone.value.replace(/\D/g, ''), err = $('#formErr');
+    if (name.length < 2) { err.textContent = 'Digite seu nome, por favor.'; nameIn.focus(); return false; }
+    if (tel.length < 10) { err.textContent = 'Digite um WhatsApp válido com DDD.'; phone.focus(); return false; }
+    err.textContent = '';
+    data.nome = name; refreshFicha();
+    return true;
+  };
+  $('#contactNext').addEventListener('click', () => { if (validContact()) show(6); });
+
+  /* VI · relógio de sol */
+  const PERIODS = { 'Manhã': [315, 'para começar o dia leve'], 'Tarde': [45, 'uma pausa no meio do dia'], 'Noite': [135, 'depois do expediente'], 'Sábado': [225, 'no fim de semana'] };
+  const dial = $('#dial');
+  const pt = (a, r) => { const t = a * Math.PI / 180; return `${(110 + r * Math.sin(t)).toFixed(2)} ${(110 - r * Math.cos(t)).toFixed(2)}`; };
+  $('#dialSegs').innerHTML = Object.entries(PERIODS).map(([k, [mid]]) => {
+    const a0 = mid - 43, a1 = mid + 43, R = 106, r = 70;
+    return `<path class="dial__seg" data-k="${k}" d="M${pt(a0, R)} A${R} ${R} 0 0 1 ${pt(a1, R)} L${pt(a1, r)} A${r} ${r} 0 0 0 ${pt(a0, r)}Z"/>` +
+      `<text class="dial__lbl" x="${pt(mid, 88).split(' ')[0]}" y="${(+pt(mid, 88).split(' ')[1] + 3.5).toFixed(2)}">${k}</text>`;
+  }).join('');
+  const setDial = v => {
+    const [mid, sub] = PERIODS[v] || [0, 'um período'];
+    dial.dataset.p = v || '';
+    $$('.dial__seg', dial).forEach(s => s.classList.toggle('is-on', s.dataset.k === v));
+    $('#dialHand').style.setProperty('--a', mid + 'deg');
+    $('#dialTxt').textContent = v || 'Escolha';
+    $('#dialSub').textContent = sub;
+  };
+  $$('.dial__seg', dial).forEach(s => s.addEventListener('click', () => $(`.opts--day .opt[data-v="${s.dataset.k}"]`).click()));
+
+  /* abrir / fechar */
   const openModal = pre => {
     modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lock'); lenis && lenis.stop();
     if (step > TOTAL) resetForm();
     if (pre && typeof pre === 'object') {
       resetForm();
-      selectOpt('motivo', pre.motivo);
-      if (pre.tempo) selectOpt('tempo', pre.tempo);
       data.regiao = pre.regiao; data.eva = pre.eva;
-      show(pre.tempo ? 3 : 2);
+      selectOpt('motivo', pre.motivo);
+      const i = TL.findIndex(s => s.dataset.v === pre.tempo);
+      if (i >= 0) setTime(i);
+      show(i >= 0 ? 3 : 2);
       return;
     }
-    const motivo = pre;
-    delete data.regiao; delete data.eva;
-    if (motivo) {
-      const opt = $$('.opts[data-name="motivo"] .opt').find(o => o.textContent.trim() === motivo);
-      if (opt) { selectOpt('motivo', motivo); show(2); }
-      else { data.motivo = motivo; $$('.opts[data-name="motivo"] .opt').forEach(o => o.classList.remove('is-on')); show(2); }
-    }
+    if (pre) { delete data.regiao; delete data.eva; selectOpt('motivo', pre); show(2); }
   };
   const closeModal = () => {
     modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true');
@@ -524,48 +716,44 @@
     openModal(t.dataset.motivo || null);
   });
   $$('[data-close]', modal).forEach(b => b.addEventListener('click', closeModal));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
 
-  $$('.opts', form).forEach(group => group.addEventListener('click', e => {
-    const o = e.target.closest('.opt'); if (!o) return;
-    const name = group.dataset.name;
-    selectOpt(name, o.textContent.trim());
-    if (name === 'pagamento') {
-      const conv = o.hasAttribute('data-conv');
-      $('#convField').classList.toggle('show', conv);
-      $('#convNext').classList.toggle('show', conv);
-      if (conv) { setTimeout(() => $('#fConv').focus(), 200); return; }
-      $('#fConv').value = '';
+  // teclado: 1–9 escolhe, Enter avança, setas na linha do tempo, Esc fecha
+  addEventListener('keydown', e => {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (step > TOTAL) return;
+    const t = e.target instanceof Element ? e.target : document.body;
+    const s = stepEl(step), inInput = t.matches('input');
+    if (e.key === 'Enter') {
+      if (t.matches('button, a')) return;
+      e.preventDefault();
+      if (step === 6) { form.requestSubmit(); return; }
+      const nx = $$('.fx__next', s).find(b => b.offsetParent && !b.disabled);
+      if (nx) nx.click();
+      return;
     }
-    if (name === 'periodo') return;
-    setTimeout(() => show(step + 1), 320);
-  }));
-  $('#convNext').addEventListener('click', () => show(5));
-  $('#backBtn').addEventListener('click', () => show(Math.max(1, step - 1)));
-
-  // phone mask
-  const phone = $('#fPhone');
-  phone.addEventListener('input', () => {
-    let d = phone.value.replace(/\D/g, '').slice(0, 11);
-    let out = d;
-    if (d.length > 2) out = `(${d.slice(0, 2)}) ${d.slice(2)}`;
-    if (d.length > 7) out = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-    phone.value = out;
+    if (inInput || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (step === 2 && /^[1-5]$/.test(e.key)) { setTime(+e.key - 1); return; }
+    if (step === 2 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      e.preventDefault();
+      const cur = TL.findIndex(x => x.classList.contains('is-on'));
+      setTime((cur < 0 ? -1 : cur) + (e.key === 'ArrowRight' ? 1 : -1));
+      return;
+    }
+    if (/^[1-9]$/.test(e.key)) { const o = $$('.opt', s)[+e.key - 1]; if (o) { e.preventDefault(); o.click(); } }
   });
 
+  /* envio */
   let lastLink = '';
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const name = $('#fName').value.trim(), tel = phone.value.replace(/\D/g, '');
-    const err = $('#formErr');
-    if (name.length < 2) { err.textContent = 'Digite seu nome, por favor.'; $('#fName').focus(); return; }
-    if (tel.length < 10) { err.textContent = 'Digite um WhatsApp válido com DDD.'; phone.focus(); return; }
-    err.textContent = '';
-    const conv = data.pagamento === 'Pelo convênio' && $('#fConv').value.trim() ? ` (${$('#fConv').value.trim()})` : '';
+    if (step !== 6) return;
+    if (!validContact()) { show(5); return; }
+    const conv = data.pagamento === 'Pelo convênio' && convIn.value.trim() ? ` (${convIn.value.trim()})` : '';
     const msg = [
       'Olá, Fisio Gentil! 🌿 Vim pelo site e gostaria de agendar uma avaliação.',
       '',
-      `*Nome:* ${name}`,
+      `*Nome:* ${data.nome}`,
       `*WhatsApp:* ${phone.value}`,
       `*Motivo:* ${data.motivo || '—'}`,
       ...(data.regiao ? [`*Onde dói:* ${data.regiao} — intensidade ${data.eva}/10`] : []),
@@ -576,20 +764,27 @@
     ].join('\n');
     lastLink = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
     $('#waAgain').href = lastLink;
-    $('#doneName').textContent = name.split(' ')[0];
-    show(6);
+    $('#doneName').textContent = data.nome.split(' ')[0];
+    show(7);
     window.open(lastLink, '_blank', 'noopener');
   });
 
   const resetForm = () => {
     form.reset();
     Object.keys(data).forEach(k => delete data[k]);
-    $$('.opt', form).forEach(o => o.classList.remove('is-on'));
-    $('#convField').classList.remove('show'); $('#convNext').classList.remove('show');
-    $('#formErr').textContent = '';
-    show(1);
+    $$('.opt', form).forEach(o => o.classList.remove('is-on', 'is-hot'));
+    $('#convField').classList.remove('show');
+    tline.classList.remove('has'); tline.style.removeProperty('--p');
+    TL.forEach(s => s.classList.remove('is-on', 'is-past'));
+    $('#tlVal').textContent = 'Arraste o marcador'; $('#tlMsg').textContent = 'ou toque em um ponto da linha do tempo.';
+    tlNext.disabled = true;
+    hotWing(''); setDial('');
+    greet.innerHTML = ''; $('#formErr').textContent = '';
+    misalign();
+    step = 1; refreshFicha(); show(1);
   };
   $('#redo').addEventListener('click', resetForm);
+  refreshFicha();
 
   /* refresh after images & fonts */
   window.addEventListener('load', () => hasGSAP && ScrollTrigger.refresh());
