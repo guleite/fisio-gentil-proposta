@@ -100,100 +100,137 @@
     gsap.to('.hero__orb', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
-  /* ---------------- manifesto words ---------------- */
-  const man = $('#manifesto');
-  if (man && hasGSAP) {
-    const wrapWords = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(w => {
-            if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
-            const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.appendChild(s);
-          });
-          n.replaceWith(frag);
-        } else wrapWords(n);
-      });
-    };
-    wrapWords(man);
-    gsap.to($$('.w', man), { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: man, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  /* ---------------- lente: manifesto revelado ---------------- */
+  if (hasGSAP) {
+    const r0 = () => Math.min(innerWidth, innerHeight) * (isMobile() ? .30 : .17);
+        gsap.to('.lens__ring', { rotation: 360, duration: 40, repeat: -1, ease: 'none' });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#lens', pin: '.lens__pin', start: 'top top', end: '+=180%', scrub: 1, invalidateOnRefresh: true } });
+    tl.fromTo('.lens__media', { width: () => r0() * 2, height: () => r0() * 2 }, { width: () => Math.hypot(innerWidth, innerHeight) + 6, height: () => Math.hypot(innerWidth, innerHeight) + 6, ease: 'power1.inOut', duration: 1 }, 0)
+      .fromTo('.lens__media img', { filter: 'brightness(1)' }, { filter: 'brightness(.38)', ease: 'none', duration: 1 }, 0)
+      .to('.lens__word--l', { x: () => isMobile() ? 0 : -innerWidth * .22, y: () => isMobile() ? -innerHeight * .18 : 0, opacity: 0, ease: 'power1.in', duration: .55 }, 0)
+      .to('.lens__word--r', { x: () => isMobile() ? 0 : innerWidth * .22, y: () => isMobile() ? innerHeight * .18 : 0, opacity: 0, ease: 'power1.in', duration: .55 }, 0)
+      .to('.lens__ring', { scale: 5, opacity: 0, ease: 'power1.in', duration: .5 }, 0)
+      .to('.lens__hint', { opacity: 0, duration: .15 }, 0)
+      .to('.lens__quote', { opacity: 1, duration: .3 }, .72)
+      .fromTo('.lens__quote blockquote', { y: 50 }, { y: 0, duration: .3 }, .72);
+  } else {
+    $('.lens__quote').style.opacity = 1;
+    $('.lens__media').style.cssText = 'width:100%;height:100%;border-radius:0';
   }
 
-  /* ---------------- body map ---------------- */
+  /* ---------------- escala da dor (pré-avaliação) ---------------- */
   const ZONES = {
-    atm: { name: 'Mandíbula & cabeça', tag: 'ATM · Cefaleia', motivo: 'ATM / bruxismo',
-      desc: 'Apertar os dentes, estalos ao abrir a boca e dor de cabeça no fim do dia costumam ter a mesma origem: tensão na articulação temporomandibular e nos músculos do pescoço.',
-      conds: ['Bruxismo', 'Dor e estalos na ATM', 'Cefaleia tensional', 'Tensão facial e cervical'],
-      treat: ['Fisioterapia DTM', 'Liberação miofascial', 'Agulhamento a seco', 'Acupuntura'] },
-    cervical: { name: 'Pescoço', tag: 'Cervical', motivo: 'Pescoço e ombros',
-      desc: 'Horas no computador e no celular sobrecarregam a cervical. O resultado é rigidez, dor que irradia para os ombros e, às vezes, tontura.',
-      conds: ['Cervicalgia', 'Torcicolo', 'Hérnia cervical (conservador)', 'Tontura de origem cervical'],
-      treat: ['Quiropraxia', 'Método Gentil', 'Liberação miofascial', 'Fisioterapia ortopédica'] },
-    ombro: { name: 'Ombro', tag: 'Membro superior', motivo: 'Pescoço e ombros',
-      desc: 'Dor ao levantar o braço, ao dormir de lado ou depois do treino. Tratamos desde inflamações até a reabilitação pós-cirúrgica.',
-      conds: ['Manguito rotador', 'Bursite', 'Tendinopatias', 'Pós-artroscopia de ombro'],
-      treat: ['Fisioterapia ortopédica', 'Fisioterapia pós-cirúrgica', 'Agulhamento a seco', 'Liberação miofascial'] },
-    respira: { name: 'Pulmões & respiração', tag: 'Respiratória', motivo: 'Respiratória',
-      desc: 'Exercícios e técnicas para melhorar a capacidade respiratória e a limpeza pulmonar, com acompanhamento do fisioterapeuta respiratório.',
-      conds: ['Cansaço e falta de ar', 'Secreção pulmonar', 'Recuperação respiratória', 'Pós-operatório'],
-      treat: ['Fisioterapia respiratória (Asa Norte)', 'Drenagem linfática', 'Reabilitação funcional'] },
-    toracica: { name: 'Meio das costas', tag: 'Torácica', motivo: 'Dor na coluna / costas',
-      desc: 'Aquela dor “entre as escápulas” costuma ser sinal de postura, tensão acumulada ou bloqueios articulares na coluna torácica.',
-      conds: ['Dor entre as escápulas', 'Dorsalgia', 'Escoliose', 'Alterações posturais'],
-      treat: ['Quiropraxia', 'Liberação miofascial', 'Pilates clínico', 'Ventosaterapia'] },
-    lombar: { name: 'Lombar', tag: 'Coluna lombar', motivo: 'Dor na coluna / costas',
-      desc: 'A queixa mais comum da clínica. Antes de qualquer ajuste, investigamos se a dor vem do disco, da articulação, do músculo ou do nervo.',
-      conds: ['Lombalgia', 'Hérnia de disco', 'Dor ciática', 'Pós-operatório de coluna'],
-      treat: ['Método Gentil', 'Quiropraxia', 'Fisioterapia ortopédica', 'Pilates clínico'] },
-    pelve: { name: 'Pelve & quadril', tag: 'Pélvica · Quadril', motivo: 'Saúde pélvica',
+    lombar: { name: 'Lombar', motivo: 'Dor na coluna / costas', img: 'vitor-quiro-1',
+      desc: 'A queixa mais comum da clínica. Investigamos se a dor vem do disco, da articulação, do músculo ou do nervo antes de qualquer ajuste.',
+      treat: ['Quiropraxia', 'Fisioterapia ortopédica', 'Pilates clínico'] },
+    cervical: { name: 'Pescoço', motivo: 'Pescoço e ombros', img: 'bruno-borela-quiro-1',
+      desc: 'Horas no computador e no celular sobrecarregam a cervical: rigidez, dor que irradia para os ombros e, às vezes, tontura.',
+      treat: ['Quiropraxia', 'Liberação miofascial', 'Agulhamento a seco'] },
+    toracica: { name: 'Meio das costas', motivo: 'Dor na coluna / costas', img: 'liberacao-novo-3',
+      desc: 'A dor “entre as escápulas” costuma ser postura, tensão acumulada ou bloqueios articulares na coluna torácica.',
+      treat: ['Quiropraxia', 'Ventosaterapia', 'Pilates clínico'] },
+    ombro: { name: 'Ombro', motivo: 'Pescoço e ombros', img: 'vitor-liberacao-2',
+      desc: 'Dor ao levantar o braço, ao dormir de lado ou depois do treino — de inflamações à reabilitação pós-cirúrgica.',
+      treat: ['Fisioterapia ortopédica', 'Agulhamento a seco', 'Liberação miofascial'] },
+    atm: { name: 'Mandíbula & cabeça', motivo: 'ATM / bruxismo', img: 'dtm-1',
+      desc: 'Apertar os dentes, estalos ao abrir a boca e dor de cabeça no fim do dia costumam ter a mesma origem: a ATM.',
+      treat: ['Fisioterapia DTM', 'Liberação miofascial', 'Acupuntura'] },
+    pelve: { name: 'Pelve & quadril', motivo: 'Saúde pélvica', img: 'massagem-ambiente',
       desc: 'Atendimento em sala reservada, com privacidade e consentimento em cada etapa — para mulheres e homens.',
-      conds: ['Incontinência urinária', 'Dor pélvica crônica', 'Pré e pós-parto · diástase', 'Prótese de quadril'],
-      treat: ['Fisioterapia pélvica', 'Fisioterapia pós-cirúrgica', 'Liberação miofascial'] },
-    mao: { name: 'Punho & mão', tag: 'Membro superior', motivo: 'Outro motivo',
-      desc: 'Esforço repetitivo no trabalho, fraturas e cirurgias exigem uma reabilitação que devolva força e precisão aos movimentos.',
-      conds: ['Túnel do carpo', 'Tendinite · epicondilite', 'Fratura de punho', 'Síndromes de uso repetitivo'],
-      treat: ['Fisioterapia ortopédica', 'Liberação miofascial', 'Agulhamento a seco'] },
-    joelho: { name: 'Joelho', tag: 'Membro inferior', motivo: 'Lesão esportiva',
+      treat: ['Fisioterapia pélvica', 'Liberação miofascial', 'Fortalecimento guiado'] },
+    joelho: { name: 'Joelho', motivo: 'Lesão esportiva', img: 'atendimento-fisio-norte-1',
       desc: 'Da lesão no futebol à prótese: reabilitação progressiva para voltar a caminhar, correr e treinar com segurança.',
-      conds: ['Reconstrução do LCA', 'Lesão de menisco', 'Prótese de joelho', 'Lesões esportivas'],
       treat: ['Fisioterapia pós-cirúrgica', 'Fisioterapia esportiva', 'Pilates clínico'] },
-    pe: { name: 'Tornozelo & pé', tag: 'Membro inferior', motivo: 'Lesão esportiva',
-      desc: 'Dor ao pisar pela manhã, entorses que não passam e cirurgias de tornozelo. Tratamos a causa para você voltar a andar sem dor.',
-      conds: ['Fascite plantar', 'Fratura de tornozelo', 'Tendão de Aquiles', 'Joanete (pós-cirúrgico)'],
-      treat: ['Fisioterapia ortopédica', 'Agulhamento a seco', 'Ventosaterapia'] }
+    mao: { name: 'Punho & mão', motivo: 'Outro motivo', img: 'acupuntura-pro-1',
+      desc: 'Esforço repetitivo, fraturas e cirurgias pedem uma reabilitação que devolva força e precisão aos movimentos.',
+      treat: ['Fisioterapia ortopédica', 'Liberação miofascial', 'Agulhamento a seco'] },
+    pe: { name: 'Tornozelo & pé', motivo: 'Lesão esportiva', img: 'douglas-fisio-1',
+      desc: 'Dor ao pisar pela manhã, entorses que não passam e cirurgias de tornozelo: tratamos a causa para você andar sem dor.',
+      treat: ['Fisioterapia ortopédica', 'Agulhamento a seco', 'Ventosaterapia'] },
+    respira: { name: 'Respiração', motivo: 'Respiratória', img: 'espaco-fisio-norte-1',
+      desc: 'Técnicas para ampliar a capacidade respiratória e a limpeza pulmonar, com o fisioterapeuta respiratório.',
+      treat: ['Fisioterapia respiratória', 'Drenagem linfática', 'Reabilitação funcional'] }
   };
-  const zoneKeys = Object.keys(ZONES);
-  const chipsWrap = $('#zoneChips');
-  zoneKeys.forEach(k => {
-    const b = document.createElement('button'); b.type = 'button'; b.dataset.zone = k; b.textContent = ZONES[k].name;
-    chipsWrap.appendChild(b);
+  const pain = { zone: 'lombar', v: 6, tempo: 'De 1 a 4 semanas' };
+  const regWrap = $('#painRegions');
+  regWrap.innerHTML = Object.entries(ZONES).map(([k, z]) => `<button type="button" data-z="${k}">${z.name}</button>`).join('');
+  // ticks
+  const CX = 170, CY = 180, R = 130;
+  $('#gaugeTicks').innerHTML = Array.from({ length: 11 }, (_, i) => {
+    const a = Math.PI - i / 10 * Math.PI;
+    return `<text x="${(CX + 158 * Math.cos(a)).toFixed(1)}" y="${(CY - 158 * Math.sin(a) + 4).toFixed(1)}">${i}</text>`;
+  }).join('');
+  const painLabel = v => v === 0 ? 'Sem dor' : v <= 3 ? 'Leve' : v <= 6 ? 'Moderada' : v <= 9 ? 'Intensa' : 'Insuportável';
+  let photoKey = '';
+  const renderPain = () => {
+    const z = ZONES[pain.zone], v = pain.v;
+    $$('button', regWrap).forEach(b => b.classList.toggle('is-on', b.dataset.z === pain.zone));
+    $$('#painTime button').forEach(b => b.classList.toggle('is-on', b.dataset.v === pain.tempo));
+    // gauge
+    const a = Math.PI - v / 10 * Math.PI;
+    $('#gaugeArc').style.strokeDashoffset = 100 - v * 10;
+    $('#gaugeNeedle').style.transform = `rotate(${-90 + v * 18}deg)`;
+    $('#gaugeKnob').setAttribute('cx', (CX + R * Math.cos(a)).toFixed(1));
+    $('#gaugeKnob').setAttribute('cy', (CY - R * Math.sin(a)).toFixed(1));
+    const c = (24 - v * 2.4).toFixed(1);
+    $('#gaugeMouth').setAttribute('d', `M-12 12 Q0 ${c} 12 12`);
+    $('#painVal').textContent = v;
+    $('#painLbl').textContent = painLabel(v);
+    $('#painRange').value = v;
+    // result
+    const lvl = v <= 3 ? 'low' : v <= 6 ? 'mid' : 'high';
+    const badge = $('#prBadge');
+    badge.dataset.l = lvl;
+    $('span', badge).textContent = { low: 'Leve · hora de prevenir', mid: 'Moderada · tratar logo', high: 'Intensa · prioridade' }[lvl];
+    $('#prTitle').textContent = `${z.name} · ${v}/10`;
+    $('#prDesc').textContent = z.desc;
+    const chronic = /meses/.test(pain.tempo);
+    const steps = ['Anamnese 360° na primeira consulta', ...(chronic ? ['Método Gentil completo'] : []), ...z.treat.slice(0, chronic ? 2 : 3), 'Fortalecimento e prevenção'];
+    $('#prPath').innerHTML = steps.map((s, i) => `<li style="animation-delay:${i * .06}s">${s}</li>`).join('');
+    let note = { low: 'Ótimo momento para prevenir antes que a dor apareça de vez.', mid: 'Quanto antes tratar, menor o risco de a dor se tornar crônica.', high: 'Dor intensa: priorizamos seu encaixe — na maioria dos casos, no mesmo dia.' }[lvl];
+    if (chronic) note += ' Dor persistente há meses pede um plano integrado.';
+    $('#prNote').textContent = note;
+    if (photoKey !== z.img) {
+      photoKey = z.img;
+      const img = $('#prImg');
+      img.classList.add('swap');
+      setTimeout(() => { img.src = `assets/img/${z.img}.webp`; img.onload = () => img.classList.remove('swap'); }, 250);
+    }
+  };
+  regWrap.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pain.zone = b.dataset.z; renderPain(); } });
+  $('#painTime').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pain.tempo = b.dataset.v; renderPain(); } });
+  $('#painRange').addEventListener('input', e => { pain.v = +e.target.value; renderPain(); });
+  // drag no medidor
+  const gsvg = $('#gaugeSvg');
+  let gDrag = false;
+  const fromPointer = e => {
+    const pt = gsvg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(gsvg.getScreenCTM().inverse());
+    let a = Math.atan2(CY - p.y, p.x - CX);
+    if (a < 0) a = p.x < CX ? Math.PI : 0;
+    const v = Math.round((Math.PI - a) / Math.PI * 10);
+    if (v !== pain.v) { pain.v = Math.max(0, Math.min(10, v)); renderPain(); }
+  };
+  gsvg.addEventListener('pointerdown', e => { gDrag = true; gsvg.setPointerCapture(e.pointerId); fromPointer(e); });
+  gsvg.addEventListener('pointermove', e => { if (gDrag) fromPointer(e); });
+  gsvg.addEventListener('pointerup', () => { gDrag = false; });
+  renderPain();
+  $('#prCta').addEventListener('click', () => {
+    const z = ZONES[pain.zone];
+    openModal({ motivo: z.motivo, tempo: pain.tempo, regiao: z.name, eva: pain.v });
   });
-  let currentMotivo = null;
-  const setZone = k => {
-    const z = ZONES[k]; if (!z) return;
-    currentMotivo = z.motivo;
-    $$('.hs').forEach(h => h.classList.toggle('is-on', h.dataset.zone === k));
-    $$('#zoneChips button').forEach(b => b.classList.toggle('is-on', b.dataset.zone === k));
-    $('#zNum').textContent = String(zoneKeys.indexOf(k) + 1).padStart(2, '0');
-    $('#zTag').innerHTML = `<span class="dot"></span> ${z.tag}`;
-    $('#zTitle').textContent = z.name;
-    $('#zDesc').textContent = z.desc;
-    $('#zConds').innerHTML = z.conds.map(c => `<li>${c}</li>`).join('');
-    $('#zTreat').innerHTML = z.treat.map(c => `<li>${c}</li>`).join('');
-    $('#zCta').textContent = `Quero tratar: ${z.name.toLowerCase()}`;
-    const panel = $('#zonePanel');
-    [...panel.children].forEach((c, i) => { c.classList.remove('anim'); void c.offsetWidth; c.style.animationDelay = i * 0.05 + 's'; c.classList.add('anim'); });
-  };
-  $$('.hs').forEach(h => h.addEventListener('click', () => setZone(h.dataset.zone)));
-  chipsWrap.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setZone(b.dataset.zone); });
-  setZone('lombar');
+  if (hasGSAP) {
+    gsap.from('.pain__step', { opacity: 0, x: -60, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.pain__grid', start: 'top 75%' } });
+    gsap.from('.pain__result', { opacity: 0, y: 80, rotate: 2, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.pain__grid', start: 'top 75%' } });
+  }
 
   /* ---------------- método horizontal ---------------- */
   if (hasGSAP) {
     const mm = gsap.matchMedia();
     mm.add('(min-width: 1001px)', () => {
       const track = $('#methodTrack');
-      const dist = () => track.scrollWidth - (innerWidth - track.getBoundingClientRect().left) + 40;
+      const vp = $('#methodViewport');
+      const dist = () => Math.max(0, track.scrollWidth - vp.clientWidth + 30);
       gsap.to(track, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: { trigger: '.method', pin: '.method__pin', start: 'top top', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true }
@@ -206,72 +243,99 @@
     });
   }
 
-  /* ---------------- especialidades ---------------- */
+  /* ---------------- especialidades: constelação orbital ---------------- */
   const SPECS = [
-    ['Quiropraxia', 'dor', 'Particular', 'vitor-quiro-1', 'Ajustes articulares precisos para desalinhamentos e dor em coluna, pescoço e ombros — feitos por fisioterapeuta quiropraxista, sempre após avaliação.'],
-    ['Liberação Miofascial', 'dor', 'Particular', 'liberacao-novo-1', 'Técnica manual profunda na fáscia para soltar tensões, pontos-gatilho e restrições que limitam o movimento.'],
-    ['Fisioterapia Ortopédica', 'reab', 'Convênio', 'douglas-fisio-1', 'Reabilitação de lesões musculoesqueléticas, traumas e dores crônicas, com exercícios e terapia manual. Sessões de 40 minutos.'],
-    ['Fisioterapia Pós-Cirúrgica', 'reab', 'Consulte', 'atendimento-fisio-norte-1', 'LCA, menisco, prótese de joelho e quadril, ombro, coluna, punho e tornozelo: recuperação guiada do primeiro passo ao retorno às atividades.'],
-    ['Pilates Clínico', 'reab', 'Convênio', 'vitor-fisio-1', 'Reabilitação ativa com foco em fortalecimento, postura e prevenção de novas lesões. Pelo convênio na Asa Norte, das 14h às 18h.'],
-    ['Fisioterapia DTM', 'dor', 'Consulte', 'dtm-1', 'Tratamento da dor na ATM, bruxismo e disfunções temporomandibulares — muitas vezes ligados à dor de cabeça.'],
-    ['Agulhamento a Seco', 'integ', 'Consulte', 'acupuntura-pro-1', 'Agulhas finas aplicadas no ponto-gatilho para desativar a tensão muscular e a dor referida. Nas duas unidades.'],
-    ['Acupuntura', 'integ', 'Consulte', 'liberacao-novo-4', 'Estímulo de pontos específicos para aliviar dor e tensão musculoesquelética, integrado ao plano de tratamento.'],
-    ['Ventosaterapia', 'integ', 'Consulte', 'liberacao-novo-3', 'Descompressão miofascial com ventosas, usada como ferramenta dentro do plano após a avaliação.'],
+    ['Quiropraxia', 'dor', 'Particular', 'vitor-quiro-1', 'Ajustes articulares precisos para coluna, pescoço e ombros, sempre após avaliação.'],
+    ['Liberação Miofascial', 'dor', 'Particular', 'liberacao-novo-1', 'Técnica manual profunda na fáscia para soltar tensões e pontos-gatilho.'],
+    ['Fisioterapia Ortopédica', 'reab', 'Convênio', 'douglas-fisio-1', 'Reabilitação de lesões, traumas e dores crônicas com exercício e terapia manual.'],
+    ['Pós-Cirúrgica', 'reab', 'Consulte', 'atendimento-fisio-norte-1', 'LCA, menisco, próteses, ombro e coluna: do primeiro passo ao retorno total.'],
+    ['Pilates Clínico', 'reab', 'Convênio', 'vitor-fisio-1', 'Fortalecimento, postura e prevenção de novas lesões. Convênio na Asa Norte.'],
+    ['Fisioterapia DTM', 'dor', 'Consulte', 'dtm-1', 'Dor na ATM, bruxismo e disfunções da mandíbula — muitas vezes ligadas à cefaleia.'],
+    ['Agulhamento a Seco', 'integ', 'Consulte', 'acupuntura-pro-1', 'Agulhas finas no ponto-gatilho para desativar a tensão e a dor referida.'],
+    ['Acupuntura', 'integ', 'Consulte', 'liberacao-novo-4', 'Estímulo de pontos específicos para aliviar dor e tensão musculoesquelética.'],
+    ['Ventosaterapia', 'integ', 'Consulte', 'liberacao-novo-3', 'Descompressão miofascial com ventosas, dentro do plano após avaliação.'],
     ['Massagem Terapêutica', 'integ', 'Consulte', 'vitor-liberacao-2', 'Feita por fisioterapeutas para tensão e dor crônica. Não é spa — é tratamento.'],
-    ['Drenagem Linfática', 'integ', 'Consulte', 'vitor-liberacao-1', 'Estimula a circulação linfática no pós-operatório, no edema e na recuperação de tratamentos.'],
-    ['Fisioterapia Pélvica', 'especial', 'Particular', 'massagem-ambiente', 'Incontinência, dor pélvica, pré e pós-parto e pós-prostatectomia, em sala reservada e com consentimento em cada etapa.'],
-    ['Fisioterapia Oncológica', 'especial', 'Convênio', 'espaco-fisio-norte-1', 'Cuidado para pacientes em tratamento ou recuperação oncológica, nas duas unidades, com pedido médico.'],
-    ['Fisioterapia Respiratória', 'especial', 'Particular', 'recepcao-norte-1', 'Técnicas para respiração e limpeza pulmonar, com o fisioterapeuta respiratório na unidade Asa Norte.'],
-    ['Fisioterapia Domiciliar', 'especial', 'Consulte', 'equipe-3', 'A equipe Fisio Gentil vai até você quando o deslocamento não é possível — ideal para idosos e pós-cirúrgico.']
+    ['Drenagem Linfática', 'integ', 'Consulte', 'vitor-liberacao-1', 'Estimula a circulação linfática no pós-operatório e no edema.'],
+    ['Fisioterapia Pélvica', 'especial', 'Particular', 'massagem-ambiente', 'Incontinência, dor pélvica, pré e pós-parto, em sala reservada.'],
+    ['Oncológica', 'especial', 'Convênio', 'espaco-fisio-norte-1', 'Cuidado para quem está em tratamento ou recuperação oncológica.'],
+    ['Respiratória', 'especial', 'Particular', 'recepcao-norte-1', 'Respiração e limpeza pulmonar com o fisioterapeuta respiratório.'],
+    ['Domiciliar', 'especial', 'Consulte', 'equipe-3', 'A equipe vai até você quando o deslocamento não é possível.']
   ];
-  const list = $('#specList');
-  list.innerHTML = SPECS.map(([n, f, t, img, d], i) => `
-    <li class="spec" data-f="${f}" data-img="assets/img/${img}.webp">
-      <button class="spec__row" type="button" aria-expanded="false">
-        <span class="spec__n">${String(i + 1).padStart(2, '0')}</span>
-        <span class="spec__name">${n}</span>
-        <span class="spec__tag ${t === 'Convênio' ? 'spec__tag--conv' : ''}">${t}</span>
-        <span class="spec__plus">+</span>
-      </button>
-      <div class="spec__body"><div class="spec__inner"><div class="spec__content">
-        <p>${d}</p>
-        <img src="assets/img/${img}.webp" alt="${n}" loading="lazy">
-        <button class="btn btn--dark" type="button" data-open-form data-motivo="${n}">Agendar ${n.toLowerCase()}</button>
-      </div></div></div>
-    </li>`).join('');
-  list.addEventListener('click', e => {
-    const row = e.target.closest('.spec__row'); if (!row) return;
-    const li = row.parentElement, open = !li.classList.contains('is-open');
-    $$('.spec.is-open', list).forEach(s => { s.classList.remove('is-open'); $('.spec__row', s).setAttribute('aria-expanded', 'false'); });
-    if (open) { li.classList.add('is-open'); row.setAttribute('aria-expanded', 'true'); }
-    setTimeout(() => hasGSAP && ScrollTrigger.refresh(), 650);
-  });
+  const orbit = $('#orbit'), oItems = $('#orbitItems');
+  oItems.innerHTML = SPECS.map(([n, f, , img], i) => `<button type="button" class="oitem" data-i="${i}" data-f="${f}"><img src="assets/img/${img}.webp" alt="" loading="lazy">${n}</button>`).join('');
+  const items = $$('.oitem', oItems);
+  const INNER = 7;
+  let active = -1, userPicked = false;
+  const selectSpec = i => {
+    if (i === active) return;
+    active = i;
+    const [n, , tag, img, d] = SPECS[i];
+    items.forEach((it, j) => it.classList.toggle('is-on', j === i));
+    if (innerWidth <= 1000) { const it = items[i]; oItems.scrollTo({ left: it.offsetLeft - (oItems.clientWidth - it.offsetWidth) / 2, behavior: 'smooth' }); }
+    const info = $('.orbit__info'), im = $('#ocImg');
+    info.classList.add('swap'); im.classList.add('swap');
+    setTimeout(() => {
+      $('#ocTag').textContent = tag;
+      $('#ocName').textContent = n;
+      $('#ocDesc').textContent = d;
+      const cta = $('#ocCta'); cta.dataset.motivo = n; cta.textContent = 'Agendar ' + n.toLowerCase();
+      im.src = `assets/img/${img}.webp`; im.alt = n;
+      im.onload = () => im.classList.remove('swap');
+      info.classList.remove('swap');
+    }, 280);
+  };
+  oItems.addEventListener('click', e => { const b = e.target.closest('.oitem'); if (b) { userPicked = true; selectSpec(+b.dataset.i); } });
   $('#specFilters').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     $$('#specFilters .chip').forEach(c => c.classList.toggle('is-on', c === b));
     const f = b.dataset.f;
-    $$('.spec', list).forEach((s, i) => {
-      const show = f === 'all' || s.dataset.f === f;
-      s.classList.toggle('is-hidden', !show);
-      if (show && hasGSAP) gsap.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .6, delay: i * .02, ease: 'expo.out' });
+    let first = -1;
+    items.forEach((it, i) => { const ok = f === 'all' || it.dataset.f === f; it.classList.toggle('is-dim', !ok); if (ok && first < 0) first = i; });
+    if (first >= 0) selectSpec(first);
+  });
+  selectSpec(0);
+  setInterval(() => {
+    if (userPicked || !orbitVisible) return;
+    const vis = items.map((it, i) => it.classList.contains('is-dim') ? -1 : i).filter(i => i >= 0);
+    selectSpec(vis[(vis.indexOf(active) + 1) % vis.length]);
+  }, 4200);
+  // geometria + animação
+  let geo = null, tIn = 0, tOut = .4, speed = 1, target = 1, orbitVisible = false, sizes = [];
+  const measure = () => {
+    if (innerWidth <= 1000) { geo = null; return; }
+    const W = orbit.clientWidth, H = orbit.clientHeight;
+    const core = Math.round(Math.min(430, H * .5, W * .32));
+    orbit.style.setProperty('--core', core + 'px');
+    const oRx = W / 2 - 145, oRy = H / 2 - 36;
+    const iRx = Math.min(core / 2 + 165, oRx - 150), iRy = Math.min(core / 2 + 78, oRy - 70);
+    geo = { cx: W / 2, cy: H / 2, iRx, iRy, oRx, oRy };
+    [['#ringIn', iRx, iRy], ['#ringOut', oRx, oRy]].forEach(([s, rx, ry]) => { const el = $(s); el.setAttribute('cx', W / 2); el.setAttribute('cy', H / 2); el.setAttribute('rx', rx); el.setAttribute('ry', ry); });
+    sizes = items.map(it => [it.offsetWidth, it.offsetHeight]);
+  };
+  const link = $('#orbitLink');
+  const tick = () => {
+    requestAnimationFrame(tick);
+    if (!geo || !orbitVisible) return;
+    speed += (target - speed) * .06;
+    tIn += .0016 * speed; tOut -= .0011 * speed;
+    items.forEach((it, i) => {
+      const inner = i < INNER;
+      const n = inner ? INNER : items.length - INNER, k = inner ? i : i - INNER;
+      const a = (k / n) * Math.PI * 2 + (inner ? tIn : tOut + .3);
+      const x = geo.cx + Math.cos(a) * (inner ? geo.iRx : geo.oRx);
+      const y = geo.cy + Math.sin(a) * (inner ? geo.iRy : geo.oRy);
+      const [w, h] = sizes[i];
+      it.style.transform = `translate(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px)`;
+      if (i === active) { link.setAttribute('x1', geo.cx); link.setAttribute('y1', geo.cy); link.setAttribute('x2', x.toFixed(1)); link.setAttribute('y2', y.toFixed(1)); }
     });
-    hasGSAP && ScrollTrigger.refresh();
-  });
-  // floating image follows cursor
-  const fl = $('#specFloat'), flImg = $('img', fl);
-  let fx = 0, fy = 0, px = 0, py = 0, flOn = false;
-  list.addEventListener('mousemove', e => { px = e.clientX; py = e.clientY; });
-  list.addEventListener('mouseover', e => {
-    const li = e.target.closest('.spec');
-    if (li && !li.classList.contains('is-open')) { if (!flImg.src.endsWith(li.dataset.img)) flImg.src = li.dataset.img; fl.classList.add('is-on'); flOn = true; }
-    else { fl.classList.remove('is-on'); flOn = false; }
-  });
-  list.addEventListener('mouseleave', () => { fl.classList.remove('is-on'); flOn = false; });
-  (function floatLoop() {
-    fx += (px - fx) * .12; fy += (py - fy) * .12;
-    if (flOn) fl.style.transform = `translate(${fx + 30}px, ${fy - 165}px) rotate(${(px - fx) * .04}deg)`;
-    requestAnimationFrame(floatLoop);
-  })();
+  };
+  orbit.addEventListener('mouseenter', () => target = .12);
+  orbit.addEventListener('mouseleave', () => target = 1);
+  new IntersectionObserver(([en]) => { orbitVisible = en.isIntersecting; }, { rootMargin: '100px' }).observe(orbit);
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  measure(); tick();
+  if (hasGSAP) gsap.from('#orbitCore', { scale: .5, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '#orbit', start: 'top 70%' } });
 
   /* ---------------- casa parallax ---------------- */
   if (hasGSAP) {
@@ -429,10 +493,20 @@
     $$('.opt', group).forEach(o => o.classList.toggle('is-on', o.textContent.trim() === text));
     data[name] = text;
   };
-  const openModal = motivo => {
+  const openModal = pre => {
     modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lock'); lenis && lenis.stop();
     if (step > TOTAL) resetForm();
+    if (pre && typeof pre === 'object') {
+      resetForm();
+      selectOpt('motivo', pre.motivo);
+      if (pre.tempo) selectOpt('tempo', pre.tempo);
+      data.regiao = pre.regiao; data.eva = pre.eva;
+      show(pre.tempo ? 3 : 2);
+      return;
+    }
+    const motivo = pre;
+    delete data.regiao; delete data.eva;
     if (motivo) {
       const opt = $$('.opts[data-name="motivo"] .opt').find(o => o.textContent.trim() === motivo);
       if (opt) { selectOpt('motivo', motivo); show(2); }
@@ -447,9 +521,7 @@
     const t = e.target.closest('[data-open-form]');
     if (!t) return;
     e.preventDefault();
-    let motivo = t.dataset.motivo || null;
-    if (t.id === 'zCta') motivo = currentMotivo;
-    openModal(motivo);
+    openModal(t.dataset.motivo || null);
   });
   $$('[data-close]', modal).forEach(b => b.addEventListener('click', closeModal));
   addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
@@ -496,6 +568,7 @@
       `*Nome:* ${name}`,
       `*WhatsApp:* ${phone.value}`,
       `*Motivo:* ${data.motivo || '—'}`,
+      ...(data.regiao ? [`*Onde dói:* ${data.regiao} — intensidade ${data.eva}/10`] : []),
       `*Há quanto tempo:* ${data.tempo || '—'}`,
       `*Unidade:* ${data.unidade || '—'}`,
       `*Atendimento:* ${(data.pagamento || '—') + conv}`,

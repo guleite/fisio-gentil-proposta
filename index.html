@@ -115,73 +115,88 @@
   </div>
 </div>
 
-<!-- ============ MANIFESTO ============ -->
-<section class="manifesto">
-  <p class="manifesto__text" id="manifesto">Sua dor tem uma história. Antes de qualquer ajuste, a gente escuta, avalia e entende de onde ela vem. Porque aliviar é bom — mas <em>tratar a causa</em> é o que devolve a sua vida sem limitações.</p>
-  <div class="manifesto__sign">
-    <img src="assets/img/logo-dark.png" alt="" width="64" height="64">
-    <span>Dr. Eduardo Gentil Jacobina<br><small>Responsável técnico e criador do Método Gentil</small></span>
+<!-- ============ LENTE (manifesto revelado no scroll) ============ -->
+<section class="lens" id="lens">
+  <div class="lens__pin">
+    <div class="lens__media"><img src="assets/img/vitor-liberacao-1.webp" alt="Mãos de fisioterapeuta em liberação miofascial"></div>
+    <div class="lens__ring" aria-hidden="true"></div>
+    <h2 class="lens__word lens__word--l"><span>Tratamos</span> <em>a causa,</em></h2>
+    <h2 class="lens__word lens__word--r"><span>não apenas</span> <em>o sintoma.</em></h2>
+    <p class="lens__hint" aria-hidden="true">role para sentir o toque ↓</p>
+    <div class="lens__quote">
+      <p class="eyebrow eyebrow--light"><span class="dot"></span> Nosso manifesto</p>
+      <blockquote>“Sua dor tem uma história. Antes de qualquer ajuste, a gente <em>escuta</em>, avalia e entende de onde ela vem.”</blockquote>
+      <div class="lens__sign">
+        <img src="assets/img/logo-white.png" alt="" width="56" height="56">
+        <span>Dr. Eduardo Gentil Jacobina<br><small>Responsável técnico e criador do Método Gentil</small></span>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ ONDE DÓI (BODY MAP) ============ -->
-<section class="bodymap" id="onde-doi">
-  <div class="section-head">
-    <p class="eyebrow eyebrow--light"><span class="dot"></span> Mapa interativo</p>
-    <h2 class="h2">Onde <em>dói</em>?</h2>
-    <p class="section-lead">Toque na região do corpo e veja o que costuma causar a dor e como a Fisio Gentil trata.</p>
+<!-- ============ ESCALA DA DOR (pré-avaliação) ============ -->
+<section class="pain" id="onde-doi">
+  <div class="section-head section-head--row">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span> Pré-avaliação em 3 toques</p>
+      <h2 class="h2">Onde dói? <em>Quanto</em> dói?</h2>
+    </div>
+    <p class="section-lead">Use a mesma escala que nossos fisioterapeutas usam na Anamnese 360° e veja, na hora, o caminho de tratamento indicado para você.</p>
   </div>
 
-  <div class="bodymap__wrap">
-    <div class="bodymap__figure">
-      <svg viewBox="0 0 300 620" class="body" id="bodySvg">
-        <g class="body__shape">
-          <circle cx="150" cy="62" r="40"/>
-          <path d="M150 104 L150 128"/>
-          <path d="M150 132 C 112 132, 92 142, 88 170 L 82 280"/>
-          <path d="M150 132 C 188 132, 208 142, 212 170 L 218 280"/>
-          <path d="M88 168 L 60 250 L 46 330"/>
-          <path d="M212 168 L 240 250 L 254 330"/>
-          <path d="M104 160 C 100 230, 104 290, 112 320 C 120 340, 180 340, 188 320 C 196 290, 200 230, 196 160"/>
-          <path d="M124 330 L 118 450 L 116 580"/>
-          <path d="M176 330 L 182 450 L 184 580"/>
-        </g>
-        <g class="body__spine">
-          <circle cx="150" cy="140" r="4"/><circle cx="150" cy="156" r="4"/><circle cx="150" cy="172" r="4"/><circle cx="150" cy="188" r="4"/><circle cx="150" cy="204" r="4"/><circle cx="150" cy="220" r="4"/><circle cx="150" cy="236" r="4"/><circle cx="150" cy="252" r="4"/><circle cx="150" cy="268" r="4"/><circle cx="150" cy="284" r="4"/><circle cx="150" cy="300" r="4"/>
-        </g>
-        <g class="hotspots">
-          <g class="hs" data-zone="atm" transform="translate(150 78)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="cervical" transform="translate(150 118)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="ombro" transform="translate(208 160)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="respira" transform="translate(122 190)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="toracica" transform="translate(172 214)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="lombar" transform="translate(150 270)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="pelve" transform="translate(150 318)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="mao" transform="translate(48 318)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="joelho" transform="translate(182 450)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-          <g class="hs" data-zone="pe" transform="translate(116 572)"><circle r="20" class="hs__pulse"/><circle r="9" class="hs__dot"/></g>
-        </g>
-      </svg>
-      <div class="bodymap__chips" id="zoneChips"></div>
-    </div>
-
-    <article class="bodymap__panel" id="zonePanel" aria-live="polite">
-      <span class="bodymap__num" id="zNum">01</span>
-      <p class="eyebrow eyebrow--light" id="zTag">Região</p>
-      <h3 id="zTitle">Selecione uma região</h3>
-      <p class="bodymap__desc" id="zDesc"></p>
-      <div class="bodymap__cols">
-        <div>
-          <h4>O que costumamos tratar</h4>
-          <ul id="zConds"></ul>
+  <div class="pain__grid">
+    <div class="pain__ctrl">
+      <div class="pain__step">
+        <header><span class="pain__n">01</span><h3>Onde dói?</h3></header>
+        <div class="pain__regions" id="painRegions"></div>
+      </div>
+      <div class="pain__step">
+        <header><span class="pain__n">02</span><h3>Quanto dói? <small>Escala EVA · arraste</small></h3></header>
+        <div class="gauge" id="gauge">
+          <svg viewBox="0 0 340 218" id="gaugeSvg">
+            <defs>
+              <linearGradient id="gGrad" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#a9ae88"/><stop offset=".5" stop-color="#e4c886"/><stop offset="1" stop-color="#a65a3c"/>
+              </linearGradient>
+            </defs>
+            <path d="M40 180 A130 130 0 0 1 300 180" class="gauge__track"/>
+            <path d="M40 180 A130 130 0 0 1 300 180" class="gauge__arc" id="gaugeArc" pathLength="100"/>
+            <g id="gaugeTicks"></g>
+            <g id="gaugeNeedle" class="gauge__needle"><line x1="170" y1="144" x2="170" y2="66"/></g>
+            <g class="gauge__face" transform="translate(170 180)">
+              <circle r="30"/>
+              <circle cx="-10" cy="-7" r="3" class="eye"/><circle cx="10" cy="-7" r="3" class="eye"/>
+              <path id="gaugeMouth" d="M-12 10 Q0 18 12 10"/>
+            </g>
+                        <circle id="gaugeKnob" class="gauge__knob" r="13" cx="170" cy="50"/>
+          </svg>
+          <div class="gauge__read"><strong id="painVal">6</strong><span>/10 · <b id="painLbl">Moderada</b></span></div>
         </div>
-        <div>
-          <h4>Como tratamos</h4>
-          <ul id="zTreat" class="treat"></ul>
+        <input type="range" min="0" max="10" step="1" value="6" id="painRange" class="pain__range" aria-label="Intensidade da dor de 0 a 10">
+      </div>
+      <div class="pain__step">
+        <header><span class="pain__n">03</span><h3>Há quanto tempo?</h3></header>
+        <div class="pain__time" id="painTime">
+          <button type="button" data-v="Menos de 1 semana">Dias</button>
+          <button type="button" data-v="De 1 a 4 semanas" class="is-on">Semanas</button>
+          <button type="button" data-v="De 1 a 6 meses">Meses</button>
+          <button type="button" data-v="Mais de 6 meses">+6 meses</button>
         </div>
       </div>
-      <button class="btn btn--gold" id="zCta" data-open-form>Quero tratar esta dor</button>
-    </article>
+    </div>
+
+    <aside class="pain__result" id="painResult" aria-live="polite">
+      <div class="pain__photo"><img id="prImg" src="assets/img/vitor-quiro-1.webp" alt=""></div>
+      <div class="pain__body">
+        <p class="pain__badge" id="prBadge"><i></i><span>Tratar logo</span></p>
+        <h3 id="prTitle">Lombar</h3>
+        <p class="pain__desc" id="prDesc"></p>
+        <h4>Seu caminho na Fisio Gentil</h4>
+        <ol class="pain__path" id="prPath"></ol>
+        <p class="pain__note" id="prNote"></p>
+        <button class="btn btn--gold btn--block" id="prCta" type="button">Enviar minha pré-avaliação</button>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -194,41 +209,43 @@
       <p>Quiropraxia, liberação miofascial e fisioterapia integradas em um único plano. Quatro etapas, um objetivo: você sem limitações.</p>
       <div class="method__progress"><span id="methodBar"></span></div>
     </div>
-    <div class="method__track" id="methodTrack">
-      <article class="mstep">
-        <span class="mstep__roman">I</span>
-        <div class="mstep__img"><img src="assets/img/recepcao-norte-1.webp" alt="Recepção da Fisio Gentil" loading="lazy"></div>
-        <h3>Anamnese 360°</h3>
-        <p>Primeira consulta dedicada a ouvir sua história, avaliar postura, mobilidade e encontrar a origem da dor — antes de qualquer ajuste.</p>
-      </article>
-      <article class="mstep">
-        <span class="mstep__roman">II</span>
-        <div class="mstep__img"><img src="assets/img/atendimento-fisio-norte-1.webp" alt="Avaliação fisioterapêutica" loading="lazy"></div>
-        <h3>Plano integrado</h3>
-        <p>Nada de protocolo genérico. Combinamos as técnicas certas para a sua queixa: quiropraxia, liberação, agulhamento, exercícios.</p>
-      </article>
-      <article class="mstep">
-        <span class="mstep__roman">III</span>
-        <div class="mstep__img"><img src="assets/img/vitor-quiro-1.webp" alt="Sessão de quiropraxia" loading="lazy"></div>
-        <h3>Alívio progressivo</h3>
-        <p>Sessões que aliviam a dor enquanto corrigem o que a provoca. Você acompanha a evolução a cada encontro.</p>
-      </article>
-      <article class="mstep">
-        <span class="mstep__roman">IV</span>
-        <div class="mstep__img"><img src="assets/img/vitor-fisio-1.webp" alt="Paciente em reabilitação ativa" loading="lazy"></div>
-        <h3>Vida sem limitações</h3>
-        <p>Fortalecimento e prevenção para a dor não voltar. Você retoma treino, trabalho e rotina com autonomia.</p>
-      </article>
+    <div class="method__viewport" id="methodViewport">
+      <div class="method__track" id="methodTrack">
+        <article class="mstep">
+          <span class="mstep__roman">I</span>
+          <div class="mstep__img"><img src="assets/img/recepcao-norte-1.webp" alt="Recepção da Fisio Gentil" loading="lazy"></div>
+          <h3>Anamnese 360°</h3>
+          <p>Primeira consulta dedicada a ouvir sua história, avaliar postura, mobilidade e encontrar a origem da dor — antes de qualquer ajuste.</p>
+        </article>
+        <article class="mstep">
+          <span class="mstep__roman">II</span>
+          <div class="mstep__img"><img src="assets/img/atendimento-fisio-norte-1.webp" alt="Avaliação fisioterapêutica" loading="lazy"></div>
+          <h3>Plano integrado</h3>
+          <p>Nada de protocolo genérico. Combinamos as técnicas certas para a sua queixa: quiropraxia, liberação, agulhamento, exercícios.</p>
+        </article>
+        <article class="mstep">
+          <span class="mstep__roman">III</span>
+          <div class="mstep__img"><img src="assets/img/vitor-quiro-1.webp" alt="Sessão de quiropraxia" loading="lazy"></div>
+          <h3>Alívio progressivo</h3>
+          <p>Sessões que aliviam a dor enquanto corrigem o que a provoca. Você acompanha a evolução a cada encontro.</p>
+        </article>
+        <article class="mstep">
+          <span class="mstep__roman">IV</span>
+          <div class="mstep__img"><img src="assets/img/vitor-fisio-1.webp" alt="Paciente em reabilitação ativa" loading="lazy"></div>
+          <h3>Vida sem limitações</h3>
+          <p>Fortalecimento e prevenção para a dor não voltar. Você retoma treino, trabalho e rotina com autonomia.</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ ESPECIALIDADES (index list) ============ -->
-<section class="specs" id="especialidades">
+<!-- ============ ESPECIALIDADES (constelação orbital) ============ -->
+<section class="orbit-sec" id="especialidades">
   <div class="section-head section-head--row">
     <div>
       <p class="eyebrow"><span class="dot"></span> Especialidades</p>
-      <h2 class="h2">Um cuidado para <em>cada</em> corpo.</h2>
+      <h2 class="h2">15 formas de <em>cuidar</em>,<br>um só centro: você.</h2>
     </div>
     <div class="filters" id="specFilters">
       <button class="chip is-on" data-f="all">Todas</button>
@@ -238,8 +255,23 @@
       <button class="chip" data-f="especial">Cuidados especiais</button>
     </div>
   </div>
-  <ol class="specs__list" id="specList"></ol>
-  <div class="specs__float" id="specFloat" aria-hidden="true"><img alt=""></div>
+  <div class="orbit" id="orbit">
+    <svg class="orbit__lines" id="orbitLines" aria-hidden="true">
+      <ellipse id="ringIn" class="ring"/><ellipse id="ringOut" class="ring"/>
+      <line id="orbitLink" class="link"/>
+    </svg>
+    <div class="orbit__core" id="orbitCore">
+      <img id="ocImg" src="assets/img/vitor-quiro-1.webp" alt="">
+      <div class="orbit__info">
+        <span class="orbit__tag" id="ocTag">Particular</span>
+        <h3 id="ocName">Quiropraxia</h3>
+        <p id="ocDesc"></p>
+        <button class="btn btn--gold" type="button" id="ocCta" data-open-form>Agendar</button>
+      </div>
+    </div>
+    <div class="orbit__items" id="orbitItems"></div>
+  </div>
+  <p class="orbit__help">Toque em uma especialidade para trazê-la ao centro.</p>
 </section>
 
 <!-- ============ GALERIA / NOSSA CASA ============ -->
